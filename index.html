@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIME GOLD: Stream, Tonton, Ulangi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container header-content">
+            <a href="#" class="logo">Anime<span class="gold-text">Stream</span></a>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#trending"><i class="fas fa-fire"></i> Trending</a></li>
+                    <li><a href="#library"><i class="fas fa-bookmark"></i> Koleksi Saya</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="hero-player-section">
+            <div class="container player-wrapper">
+                <div class="video-container">
+                    <video id="main-video-player" controls autoplay poster="https://via.placeholder.com/1200x675?text=Pilih+Anime+di+Bawah+Untuk+Mulai+Streaming" style="width: 100%; height: auto; background-color: #000;"></video>
+                </div>
+                <div class="video-details">
+                    <h1 id="player-title" class="gold-text">Pilih Anime dari Daftar Episode di Bawah</h1>
+                    <div class="meta-info">
+                        <span id="player-rating"><i class="fas fa-star gold-text"></i> 0.0</span>
+                        <span id="player-genre" class="tag">Genre</span>
+                        <span id="player-episode" class="tag">Episode</span>
+                    </div>
+                    <p id="player-description">Deskripsi anime yang sedang diputar akan muncul di sini.</p>
+                    <button class="btn btn-primary" onclick="alert('Simulasi tombol Download...')">
+                        <i class="fas fa-download"></i> Unduh Episode
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="anime-list-section" class="content-section">
+            <div class="container">
+                <h2 class="section-title">Episode Terbaru & Populer</h2>
+                <div class="search-bar-container">
+                    <input type="text" placeholder="Cari Judul Anime..." id="search-input">
+                </div>
+                
+                <div class="card-grid" id="anime-grid-container">
+                    <p style="text-align: center; width: 100%;">Memuat data anime...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 AnimeStream Premium. | <span class="gold-text">Kualitas Emas.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
