@@ -3,69 +3,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANIME GOLD: Stream, Tonton, Ulangi</title>
+    <title>Katalog Premium Digital - M. Andika Rustiwa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- Variabel Warna --- */
+        :root {
+            --primary-blue: #007bff;
+            --dark-blue: #004d99;
+            --light-blue-bg: #e0f2f7;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --heading-color: #2c3e50;
+            --price-color: #dc3545; /* Merah untuk harga */
+            --button-whatsapp: #25D366;
+            --button-whatsapp-hover: #1FAF49;
+            --button-beli: #ff9800; /* Oranye untuk tombol Beli Cepat */
+            --button-beli-hover: #e68a00;
+        }
+
+        /* --- Gaya Dasar dan Latar Belakang --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--light-blue-bg) 0%, #cce7ff 100%); 
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            padding: 25px 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--heading-color);
+            margin-bottom: 5px;
+            font-size: 2.8em;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #777;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        /* --- Tata Letak Katalog (Grid) --- */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Sedikit lebih lebar */
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        /* --- Gaya Kartu Produk --- */
+        .product-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 0;
+            border-bottom: 2px solid var(--light-blue-bg);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .product-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+            flex-grow: 1;
+        }
+
+        .product-card li {
+            background: var(--card-bg);
+            padding: 15px; /* Padding lebih besar */
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            gap: 8px; /* Jarak antar elemen di dalam list item */
+        }
+
+        .card-type {
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .card-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .card-price {
+            font-size: 1.4em;
+            color: var(--price-color);
+            font-weight: 700;
+        }
+        
+        .card-note {
+            font-size: 0.9em;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* Tombol Beli Cepat per Item */
+        .btn-beli-cepat {
+            background-color: var(--button-beli); 
+            color: white; 
+            padding: 8px 15px; 
+            border: none; 
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-beli-cepat:hover {
+            background-color: var(--button-beli-hover);
+            transform: scale(1.05);
+        }
+
+        /* --- Gaya Note dan Kontak (Sama) --- */
+        .note {
+            background-color: #fff8e1;
+            border-left: 5px solid #ffc107;
+            padding: 18px;
+            margin-top: 40px;
+            color: #856404;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 12px;
+            color: #155724;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        #owner-contact-info {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin: 15px 0 20px 0;
+            display: block;
+        }
+
+        .whatsapp-button {
+            background-color: var(--button-whatsapp); 
+            color: white; 
+            padding: 15px 35px; 
+            border: none; 
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-button:hover {
+            background-color: var(--button-whatsapp-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.6);
+        }
+    </style>
 </head>
 <body>
 
-    <header id="main-header">
-        <div class="container header-content">
-            <a href="#" class="logo">Anime<span class="gold-text">Stream</span></a>
-            <nav id="main-nav">
-                <ul>
-                    <li><a href="#home"><i class="fas fa-home"></i> Beranda</a></li>
-                    <li><a href="#trending"><i class="fas fa-fire"></i> Trending</a></li>
-                    <li><a href="#library"><i class="fas fa-bookmark"></i> Koleksi Saya</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <div class="container">
+        <h1>✨ KATALOG PREMIUM DIGITAL ANDIKA ✨</h1>
+        <p class="subtitle">Pilihan Terbaik untuk Hiburan dan Produktivitas Anda, Dijamin Owner Resmi.</p>
 
-    <main>
+        <div class="catalog-grid" id="product-list">
+            </div>
+
+        <div class="note">
+            ⚠️ **INFORMASI PENTING SEBELUM ORDER:**<br>
+            1. **Wajib Cek Stok** kepada Admin sebelum transfer untuk memastikan ketersediaan.<br>
+            2. Harga tertera bisa **fluktuatif** (naik/turun).
+        </div>
         
-        <section id="hero-player-section">
-            <div class="container player-wrapper">
-                <div class="video-container">
-                    <video id="main-video-player" controls autoplay poster="https://via.placeholder.com/1200x675?text=Pilih+Anime+di+Bawah+Untuk+Mulai+Streaming" style="width: 100%; height: auto; background-color: #000;"></video>
-                </div>
-                <div class="video-details">
-                    <h1 id="player-title" class="gold-text">Pilih Anime dari Daftar Episode di Bawah</h1>
-                    <div class="meta-info">
-                        <span id="player-rating"><i class="fas fa-star gold-text"></i> 0.0</span>
-                        <span id="player-genre" class="tag">Genre</span>
-                        <span id="player-episode" class="tag">Episode</span>
-                    </div>
-                    <p id="player-description">Deskripsi anime yang sedang diputar akan muncul di sini.</p>
-                    <button class="btn btn-primary" onclick="alert('Simulasi tombol Download...')">
-                        <i class="fas fa-download"></i> Unduh Episode
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="anime-list-section" class="content-section">
-            <div class="container">
-                <h2 class="section-title">Episode Terbaru & Populer</h2>
-                <div class="search-bar-container">
-                    <input type="text" placeholder="Cari Judul Anime..." id="search-input">
-                </div>
-                
-                <div class="card-grid" id="anime-grid-container">
-                    <p style="text-align: center; width: 100%;">Memuat data anime...</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2025 AnimeStream Premium. | <span class="gold-text">Kualitas Emas.</span></p>
+        <div class="contact-info">
+            <p>Atau hubungi kontak utama Owner kami untuk pertanyaan umum:</p>
+            <span id="owner-contact-info">
+                Owner: **M. Andika Rustiwa**<br>
+                WA/Telp: **+62 898-1920-277**
+            </span>
+            
+            <a href="https://wa.me/628981920277?text=Halo%20M.%20Andika%20Rustiwa%2C%20saya%20tertarik%20dengan%20katalog%20Anda.%20Mohon%20info%20ketersediaan%20stok%20dan%20cara%20order%20umum.%20Terima%20kasih." 
+               target="_blank" 
+               class="whatsapp-button">
+                <i class="fab fa-whatsapp"></i> CHAT OWNER
+            </a>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+    </div>
+
+    <script>
+        // Data Owner (Nomor WA)
+        const ownerName = "M Andika Rustiwa";
+        const ownerContact = "628981920277";
+
+        // --- Data Produk ---
+        const products = [
+            {
+                name: "CAPCUT PRO",
+                subtitle: "(Editing Video Profesional)",
+                details: [
+                    { type: "Sharing (3 User)", duration: "1 Bulan", price: "Rp15.000", notes: "Full Garansi (Fullgar)" },
+                    { type: "Private", duration: "7 Hari", price: "Rp12.000", notes: "Garansi 7 Hari" },
+                    { type: "Private", duration: "1 Bulan", price: "Rp18.000", notes: "Garansi 7 Hari" },
+                    { type: "Private", duration: "1 Bulan", price: "Rp30.000", notes: "FULL GARANSI" },
+                ]
+            },
+            {
+                name: "NETFLIX PREMIUM",
+                subtitle: "(Streaming Tanpa Batas)",
+                details: [
+                    { type: "1 Profile 1 User (1p1u)", duration: "7 Hari", price: "Rp20.000", notes: "Max 1 device" },
+                    { type: "1 Profile 1 User (1p1u)", duration: "1 Bulan", price: "Rp29.000", notes: "Max 1 device" },
+                    { type: "1 Profile 2 User (1p2u)", duration: "1 Bulan", price: "Rp25.000", notes: "Max 1 device" },
+                    { type: "Semi Private", duration: "1 Bulan", price: "Rp40.000", notes: "Max 2 device" },
+                    { type: "PRIVATE (Premium)", duration: "", price: "Rp225.000", notes: "Max 10 device, Fixing Max 3-7 Days" },
+                    { type: "PRIVATE (Standar)", duration: "", price: "Rp85.000", notes: "Max 10 device, Fixing Max 3-7 Days" },
+                ]
+            },
+            {
+                name: "IQIYI PREMIUM",
+                subtitle: "(Drama & Film Asia Terbaik)",
+                details: [
+                    { type: "Sharing (Plan Premium)", duration: "1 Bulan", price: "Rp16.000", notes: "Garansi sesuai SnK" },
+                    { type: "Sharing (AntiLimit Premium)", duration: "1 Bulan", price: "Rp26.000", notes: "Garansi sesuai SnK" },
+                    { type: "Sharing (Plan Standar)", duration: "1 Tahun", price: "Rp29.000", notes: "Garansi sesuai SnK" },
+                    { type: "Private (Plan Standar)", duration: "1 Bulan", price: "Rp40.000", notes: "Garansi sesuai SnK" },
+                ]
+            },
+            {
+                name: "AI & STORAGE",
+                subtitle: "(Gemini PRO & Google Drive 2TB)",
+                details: [
+                    { type: "Private via Invite", duration: "1 Tahun", price: "Rp20.000", notes: "Storage Gmail 2TB. Garansi 1 bulan backfree" },
+                    { type: "Via Email Sendiri", duration: "12 Bulan", price: "Rp40.000", notes: "Harus dicek dulu. Garansi 1 bulan backfree" },
+                    { type: "Akun dari Admin", duration: "15 Bulan", price: "Rp37.000", notes: "Private. Garansi 1 bulan backfree" },
+                ]
+            }
+        ];
+
+        // --- Fungsi Rendering JavaScript untuk Kartu ---
+
+        function renderProducts() {
+            const productListElement = document.getElementById("product-list");
+            let htmlContent = '';
+
+            products.forEach(product => {
+                let listItems = '';
+                product.details.forEach(detail => {
+                    const durationDisplay = detail.duration ? ` (${detail.duration})` : '';
+                    const fullProductName = `${product.name} - ${detail.type}${durationDisplay} - ${detail.price}`;
+                    
+                    // Membuat pesan WA yang otomatis terisi
+                    const waMessage = encodeURIComponent(`Halo M. Andika Rustiwa, saya mau order produk: ${fullProductName}. Apakah stok tersedia?`);
+                    const waLink = `https://wa.me/${ownerContact}?text=${waMessage}`;
+
+                    listItems += `
+                        <li>
+                            <div class="card-type">${detail.type}${durationDisplay}</div>
+                            <div class="card-note">${detail.notes}</div>
+                            <div class="card-price-row">
+                                <span class="card-price">${detail.price}</span>
+                                <a href="${waLink}" target="_blank" class="btn-beli-cepat">
+                                    <i class="fab fa-whatsapp"></i> Beli Cepat
+                                </a>
+                            </div>
+                        </li>
+                    `;
+                });
+
+                htmlContent += `
+                    <div class="product-card">
+                        <div>
+                            <h3>${product.name} <br><small style="font-size: 0.7em; font-weight: 400; color: #6c757d;">${product.subtitle}</small></h3>
+                            <ul>
+                                ${listItems}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            });
+
+            productListElement.innerHTML = htmlContent;
+        }
+
+        // Panggil fungsi setelah halaman dimuat
+        document.addEventListener("DOMContentLoaded", renderProducts);
+    </script>
+
 </body>
 </html>
