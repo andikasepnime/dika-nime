@@ -1,147 +1,148 @@
-document.addEventListener('DOMContentLoaded', function() {
-    console.log("AnimeStream Gold Edition Script Loaded.");
+// Data Owner (Nomor WA)
+    const ownerName = "M Andika Rustiwa";
+    const ownerContact = "628981920277";
 
-    // --- Data Simulasi Anime & Video ---
-    // PENTING: Ganti link video di sini dengan file MP4/M3U8 Anda sendiri!
-    const animeData = [
-        { 
-            id: 1, 
-            title: "Jujutsu Kaisen Season 2 - Episode 1 (Hidden Inventory)", 
-            rating: 9.0, 
-            episodes: 1, 
-            genre: "Supernatural, Action", 
-            description: "Go.jo dan Get.o dalam misi penting yang mengubah masa depan dunia Jujutsu Kaisen, awal dari arc yang legendaris.",
-            img: "https://via.placeholder.com/120x100?text=JJK+S2",
-            video_url: "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_10mb.mp4" 
+    // --- Data Produk ---
+    const products = [
+        {
+            name: "CAPCUT PRO",
+            subtitle: "(Editing Video Profesional)",
+            details: [
+                { type: "Sharing (3 User)", duration: "1 Bulan", price: "Rp15.000", notes: "Full Garansi (Fullgar)" },
+                { type: "Private", duration: "7 Hari", price: "Rp12.000", notes: "Garansi 7 Hari" },
+                { type: "Private", duration: "1 Bulan", price: "Rp18.000", notes: "Garansi 7 Hari" },
+                { type: "Private", duration: "1 Bulan", price: "Rp30.000", notes: "FULL GARANSI" },
+            ]
         },
-        { 
-            id: 2, 
-            title: "Frieren: Beyond Journey's End - Episode 1", 
-            rating: 9.3, 
-            episodes: 1, 
-            genre: "Fantasy, Slice of Life", 
-            description: "Elf penyihir Frieren memulai perjalanan baru setelah kematian pahlawannya, mempelajari arti dari hidup manusia.",
-            img: "https://via.placeholder.com/120x100?text=Frieren",
-            video_url: "https://www.w3schools.com/html/mov_bbb.mp4" 
+        {
+            name: "NETFLIX PREMIUM",
+            subtitle: "(Streaming Tanpa Batas)",
+            details: [
+                { type: "1 Profile 1 User (1p1u)", duration: "7 Hari", price: "Rp20.000", notes: "Max 1 device" },
+                { type: "1 Profile 1 User (1p1u)", duration: "1 Bulan", price: "Rp29.000", notes: "Max 1 device" },
+                { type: "1 Profile 2 User (1p2u)", duration: "1 Bulan", price: "Rp25.000", notes: "Max 1 device" },
+                { type: "Semi Private", duration: "1 Bulan", price: "Rp40.000", notes: "Max 2 device" },
+                { type: "PRIVATE (Premium)", duration: "", price: "Rp225.000", notes: "Max 10 device, Fixing Max 3-7 Days" },
+                { type: "PRIVATE (Standar)", duration: "", price: "Rp85.000", notes: "Max 10 device, Fixing Max 3-7 Days" },
+            ]
         },
-        { 
-            id: 3, 
-            title: "One Piece - Episode 1125 (Wano Arc)", 
-            rating: 9.1, 
-            episodes: 1125, 
-            genre: "Adventure, Shounen", 
-            description: "Pertarungan epik di Wano mencapai klimaksnya! Luffy menunjukkan kekuatan barunya melawan Kaido.",
-            img: "https://via.placeholder.com/120x100?text=OP+Wano",
-            video_url: "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_10mb.mp4" 
+        {
+            name: "IQIYI PREMIUM",
+            subtitle: "(Drama & Film Asia Terbaik)",
+            details: [
+                { type: "Sharing (Plan Premium)", duration: "1 Bulan", price: "Rp16.000", notes: "Garansi sesuai SnK" },
+                { type: "Sharing (AntiLimit Premium)", duration: "1 Bulan", price: "Rp26.000", notes: "Garansi sesuai SnK" },
+                { type: "Sharing (Plan Standar)", duration: "1 Tahun", price: "Rp29.000", notes: "Garansi sesuai SnK" },
+                { type: "Private (Plan Standar)", duration: "1 Bulan", price: "Rp40.000", notes: "Garansi sesuai SnK" },
+            ]
         },
-        { 
-            id: 4, 
-            title: "Chainsaw Man - Episode 1 (Pilot)", 
-            rating: 8.7, 
-            episodes: 1, 
-            genre: "Dark Fantasy, Horror", 
-            description: "Denji dan Pochita memulai hidup baru sebagai pemburu iblis setelah tragedi yang brutal dan berdarah.",
-            img: "https://via.placeholder.com/120x100?text=CSM+Pilot",
-            video_url: "https://www.w3schools.com/html/movie.mp4" 
-        },
-        { 
-            id: 5, 
-            title: "Spy x Family Season 2 - Episode 1", 
-            rating: 8.5, 
-            episodes: 1, 
-            genre: "Comedy, Action, Slice of Life", 
-            description: "Keluarga Forger kembali dengan misi baru yang lucu dan menegangkan. Anya harus berjuang di sekolah elit.",
-            img: "https://via.placeholder.com/120x100?text=SxK+S2",
-            video_url: "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_10mb.mp4" 
-        },
-        { 
-            id: 6, 
-            title: "Solo Leveling - Episode 1 (The Gate)", 
-            rating: 9.1, 
-            episodes: 1, 
-            genre: "Fantasy, Action", 
-            description: "Sung Jinwoo, Hunter terlemah di dunia, menghadapi tantangan yang mengubah hidupnya di Double Dungeon.",
-            img: "https://via.placeholder.com/120x100?text=SL+EP1",
-            video_url: "https://www.w3schools.com/html/mov_bbb.mp4" 
+        {
+            name: "AI & STORAGE",
+            subtitle: "(Gemini PRO & Google Drive 2TB)",
+            details: [
+                { type: "Private via Invite", duration: "1 Tahun", price: "Rp20.000", notes: "Storage Gmail 2TB. Garansi 1 bulan backfree" },
+                { type: "Via Email Sendiri", duration: "12 Bulan", price: "Rp40.000", notes: "Harus dicek dulu. Garansi 1 bulan backfree" },
+                { type: "Akun dari Admin", duration: "15 Bulan", price: "Rp37.000", notes: "Private. Garansi 1 bulan backfree" },
+            ]
         }
     ];
 
-    // --- DOM Elements ---
-    const animeGridContainer = document.getElementById('anime-grid-container');
-    const mainVideoPlayer = document.getElementById('main-video-player');
-    const playerTitle = document.getElementById('player-title');
-    const playerRating = document.getElementById('player-rating');
-    const playerGenre = document.getElementById('player-genre');
-    const playerEpisode = document.getElementById('player-episode');
-    const playerDescription = document.getElementById('player-description');
-    const searchInput = document.getElementById('search-input');
+    // --- Fungsi Rendering JavaScript untuk Kartu ---
 
+    function renderProducts() {
+        const productListElement = document.getElementById("product-list");
+        let htmlContent = '';
 
-    // --- Fungsi Pembantu: Membuat HTML Card ---
-    function createAnimeCard(anime) {
-        return `
-            <div class="anime-card" 
-                 data-id="${anime.id}"
-                 data-title="${anime.title}" 
-                 data-video-url="${anime.video_url}">
-                <div class="anime-card-image">
-                    <img src="${anime.img}" alt="Poster ${anime.title}">
-                </div>
-                <div class="anime-info">
-                    <h3>${anime.title}</h3>
-                    <div class="card-meta">
-                        <span class="gold-text"><i class="fas fa-star"></i> ${anime.rating}</span>
-                        <span>| ${anime.genre}</span>
-                        <span>| Ep. ${anime.episodes}</span>
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-
-    // --- Fungsi Streaming: Mengatur Player Utama ---
-    function setupStreaming(anime) {
-        // Update Metadata
-        playerTitle.textContent = anime.title;
-        playerRating.innerHTML = `<i class="fas fa-star gold-text"></i> ${anime.rating}`;
-        playerGenre.textContent = anime.genre;
-        playerEpisode.textContent = `Ep. ${anime.episodes}`;
-        playerDescription.textContent = anime.description;
-        
-        // Update Player Source
-        mainVideoPlayer.src = anime.video_url;
-        mainVideoPlayer.poster = anime.img; // Gunakan gambar card sebagai poster
-        mainVideoPlayer.load(); 
-        mainVideoPlayer.play().catch(error => {
-            console.warn('Autoplay diblokir, silakan klik play manual.', error);
-        });
-        
-        // Scroll ke player utama (pengalaman pengguna lebih baik)
-        document.getElementById('hero-player-section').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // --- Fungsi Interaksi: Menambahkan Event Listener ---
-    function addCardEventListeners() {
-        document.querySelectorAll('.anime-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const animeId = parseInt(this.getAttribute('data-id'));
-                // Mengambil data lengkap berdasarkan ID
-                const selectedAnime = animeData.find(a => a.id === animeId); 
+        products.forEach(product => {
+            let listItems = '';
+            product.details.forEach(detail => {
+                const durationDisplay = detail.duration ? ` (${detail.duration})` : '';
+                // Nama produk lengkap yang akan dikirim via WA
+                const fullProductName = `${product.name} - ${detail.type}${durationDisplay} - ${detail.price}`;
                 
-                if (selectedAnime) {
-                    setupStreaming(selectedAnime);
-                }
-            });
-        });
-    }
+                // Membuat pesan WA yang otomatis terisi (dengan encoding URL)
+                const waMessage = encodeURIComponent(`Halo M. Andika Rustiwa, saya mau order produk: ${fullProductName}. Apakah stok tersedia?`);
+                const waLink = `https://wa.me/${ownerContact}?text=${waMessage}`;
 
-    // --- Fungsi Rendering Utama ---
-    function renderAnimeList(data) {
-        if (!animeGridContainer) return;
+                listItems += `
+                    <li>
+                        <div class="card-type">${detail.type}${durationDisplay}</div>
+                        <div class="card-note">${detail.notes}</div>
+                        <div class="card-price-row">
+                            <span class="card-price">${detail.price}</span>
+                            <a href="${wa// Data Owner (Nomor WA)
+    const ownerName = "M Andika Rustiwa";
+    const ownerContact = "628981920277";
 
-        animeGridContainer.innerHTML = ''; 
-        
-        if (data.length === 0) {
+    // --- Data Produk ---
+    const products = [
+        {
+            name: "CAPCUT PRO",
+            subtitle: "(Editing Video Profesional)",
+            details: [
+                { type: "Sharing (3 User)", duration: "1 Bulan", price: "Rp15.000", notes: "Full Garansi (Fullgar)" },
+                { type: "Private", duration: "7 Hari", price: "Rp12.000", notes: "Garansi 7 Hari" },
+                { type: "Private", duration: "1 Bulan", price: "Rp18.000", notes: "Garansi 7 Hari" },
+                { type: "Private", duration: "1 Bulan", price: "Rp30.000", notes: "FULL GARANSI" },
+            ]
+        },
+        {
+            name: "NETFLIX PREMIUM",
+            subtitle: "(Streaming Tanpa Batas)",
+            details: [
+                { type: "1 Profile 1 User (1p1u)", duration: "7 Hari", price: "Rp20.000", notes: "Max 1 device" },
+                { type: "1 Profile 1 User (1p1u)", duration: "1 Bulan", price: "Rp29.000", notes: "Max 1 device" },
+                { type: "1 Profile 2 User (1p2u)", duration: "1 Bulan", price: "Rp25.000", notes: "Max 1 device" },
+                { type: "Semi Private", duration: "1 Bulan", price: "Rp40.000", notes: "Max 2 device" },
+                { type: "PRIVATE (Premium)", duration: "", price: "Rp225.000", notes: "Max 10 device, Fixing Max 3-7 Days" },
+                { type: "PRIVATE (Standar)", duration: "", price: "Rp85.000", notes: "Max 10 device, Fixing Max 3-7 Days" },
+            ]
+        },
+        {
+            name: "IQIYI PREMIUM",
+            subtitle: "(Drama & Film Asia Terbaik)",
+            details: [
+                { type: "Sharing (Plan Premium)", duration: "1 Bulan", price: "Rp16.000", notes: "Garansi sesuai SnK" },
+                { type: "Sharing (AntiLimit Premium)", duration: "1 Bulan", price: "Rp26.000", notes: "Garansi sesuai SnK" },
+                { type: "Sharing (Plan Standar)", duration: "1 Tahun", price: "Rp29.000", notes: "Garansi sesuai SnK" },
+                { type: "Private (Plan Standar)", duration: "1 Bulan", price: "Rp40.000", notes: "Garansi sesuai SnK" },
+            ]
+        },
+        {
+            name: "AI & STORAGE",
+            subtitle: "(Gemini PRO & Google Drive 2TB)",
+            details: [
+                { type: "Private via Invite", duration: "1 Tahun", price: "Rp20.000", notes: "Storage Gmail 2TB. Garansi 1 bulan backfree" },
+                { type: "Via Email Sendiri", duration: "12 Bulan", price: "Rp40.000", notes: "Harus dicek dulu. Garansi 1 bulan backfree" },
+                { type: "Akun dari Admin", duration: "15 Bulan", price: "Rp37.000", notes: "Private. Garansi 1 bulan backfree" },
+            ]
+        }
+    ];
+
+    // --- Fungsi Rendering JavaScript untuk Kartu ---
+
+    function renderProducts() {
+        const productListElement = document.getElementById("product-list");
+        let htmlContent = '';
+
+        products.forEach(product => {
+            let listItems = '';
+            product.details.forEach(detail => {
+                const durationDisplay = detail.duration ? ` (${detail.duration})` : '';
+                // Nama produk lengkap yang akan dikirim via WA
+                const fullProductName = `${product.name} - ${detail.type}${durationDisplay} - ${detail.price}`;
+                
+                // Membuat pesan WA yang otomatis terisi (dengan encoding URL)
+                const waMessage = encodeURIComponent(`Halo M. Andika Rustiwa, saya mau order produk: ${fullProductName}. Apakah stok tersedia?`);
+                const waLink = `https://wa.me/${ownerContact}?text=${waMessage}`;
+
+                listItems += `
+                    <li>
+                        <div class="card-type">${detail.type}${durationDisplay}</div>
+                        <div class="card-note">${detail.notes}</div>
+                        <div class="card-price-row">
+                            <span class="card-price">${detail.price}</span>
+                            <a href="${wa        if (data.length === 0) {
              animeGridContainer.innerHTML = `<p style="text-align:center; width:100%; color:#FFD700; font-size:1.2em;">Anime tidak ditemukan. Coba kata kunci lain.</p>`;
              return;
         }
